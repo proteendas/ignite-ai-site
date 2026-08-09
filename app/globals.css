@@ -1,0 +1,438 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------- */
+/* Design tokens                                                          */
+/* Dark, red/black is the IgniteAI Studio brand default; ".light" opts    */
+/* the surface + ink pair into a warm paper theme. The accent (brand) and */
+/* the "deep" (always-black) showcase-panel tokens never change — mirrors */
+/* the product's own dark-mode-first, red/black constitution.            */
+/* ---------------------------------------------------------------------- */
+:root {
+  --paper: #0a0a0b;
+  --paper-warm: #111113;
+  --bone: #17171a;
+  --bone-soft: #1e1e22;
+  --ink: #f5f5f4;
+  --ink-soft: #d6d6d8;
+  --ink-mute: #9c9ca1;
+  --ink-faint: #6b6b70;
+  --line: rgba(255, 255, 255, 0.12);
+  --line-hover: rgba(255, 255, 255, 0.24);
+  --line-soft: rgba(255, 255, 255, 0.07);
+  --line-faint: rgba(255, 255, 255, 0.045);
+  --shadow-color: rgba(0, 0, 0, 0.6);
+
+  --brand: #ed1515;
+  --brand-dark: #b30f0f;
+  --brand-soft: #ff4d4d;
+  --brand-tint: rgba(237, 21, 21, 0.12);
+  --brand-ink: #0a0505;
+
+  --deep-bg: #000000;
+  --deep-ink: #f5f5f4;
+  --deep-line: rgba(255, 255, 255, 0.14);
+
+  color-scheme: dark;
+}
+
+:root.light {
+  --paper: #faf8f6;
+  --paper-warm: #f3efe8;
+  --bone: #ffffff;
+  --bone-soft: #f5f1ea;
+  --ink: #17171a;
+  --ink-soft: #3f3f44;
+  --ink-mute: #6b6b70;
+  --ink-faint: #9a9aa0;
+  --line: rgba(23, 23, 26, 0.12);
+  --line-hover: rgba(23, 23, 26, 0.24);
+  --line-soft: rgba(23, 23, 26, 0.06);
+  --line-faint: rgba(23, 23, 26, 0.035);
+  --shadow-color: rgba(23, 23, 26, 0.16);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.32s ease, color 0.32s ease;
+}
+
+::selection {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Layout primitives                                                      */
+/* ---------------------------------------------------------------------- */
+.ig-container {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 5vw, 64px);
+}
+
+.ig-container-wide {
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 5vw, 64px);
+}
+
+.ig-section {
+  padding-block: clamp(56px, 9vw, 130px);
+  position: relative;
+}
+
+.ig-section-tight {
+  padding-block: clamp(48px, 6vw, 90px);
+  position: relative;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Typography system                                                      */
+/* ---------------------------------------------------------------------- */
+.ig-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.ig-label::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--brand);
+  display: inline-block;
+}
+
+.ig-meta {
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.ig-display {
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.028em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.ig-lead {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-mute);
+  max-width: 40ch;
+}
+
+.ig-accent-italic {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--brand);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Buttons                                                                 */
+/* ---------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 14px 30px -16px rgba(237, 21, 21, 0.65);
+}
+.btn-primary:hover {
+  background: var(--brand-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px -14px rgba(237, 21, 21, 0.75);
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-dark:hover {
+  transform: translateY(-2px);
+  opacity: 0.88;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn-ghost:hover {
+  background: var(--brand-tint);
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.btn-ghost-deep {
+  background: transparent;
+  color: var(--deep-ink);
+  border-color: var(--deep-line);
+}
+.btn-ghost-deep:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-sm {
+  padding: 10px 16px;
+  font-size: 13px;
+}
+
+.btn-lg {
+  padding: 16px 28px;
+  font-size: 15px;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Cards & surfaces                                                        */
+/* ---------------------------------------------------------------------- */
+.ig-card {
+  background: var(--bone);
+  border-radius: 18px;
+  box-shadow: 0 30px 60px -38px var(--shadow-color), inset 0 0 0 1px var(--line-soft);
+  transition: transform 0.24s var(--ease-ig, cubic-bezier(0.22, 1, 0.36, 1)), border-color 0.24s ease;
+}
+
+.ig-card-hover:hover {
+  transform: translateY(-4px);
+}
+
+.ig-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-mute);
+  background: var(--bone);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Scroll reveal                                                          */
+/* Mirrors a common fade + rise on intersection pattern: elements start   */
+/* hidden/offset and settle once [data-revealed="true"] is set by the     */
+/* Reveal client component's IntersectionObserver.                       */
+/* ---------------------------------------------------------------------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+[data-reveal="scale"] {
+  transform: scale(0.96);
+}
+/* Horizontal offsets are sm+ only: at mobile widths these blocks are full-width
+   and stacked, so a pre-reveal translateX would push them past the viewport
+   edge and cause transient horizontal scroll before the observer fires. */
+@media (min-width: 640px) {
+  [data-reveal="left"] {
+    transform: translateX(-32px);
+  }
+  [data-reveal="right"] {
+    transform: translateX(32px);
+  }
+}
+[data-reveal][data-revealed="true"] {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Marquee                                                                */
+/* ---------------------------------------------------------------------- */
+.ig-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+}
+.ig-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 40px;
+  width: max-content;
+}
+.ig-marquee:hover .ig-marquee-track {
+  animation-play-state: paused;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Stat tiles (dark showcase panel)                                       */
+/* ---------------------------------------------------------------------- */
+.ig-deep-panel {
+  background: var(--deep-bg);
+  color: var(--deep-ink);
+  border-radius: 28px;
+}
+
+.ig-stat-card {
+  background: var(--bone);
+  color: var(--ink);
+  border-radius: 18px;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.26s ease, box-shadow 0.26s ease;
+}
+.ig-stat-card:hover {
+  transform: rotate(var(--tilt, 0deg)) translateY(-4px);
+}
+
+/* ---------------------------------------------------------------------- */
+/* FAQ accordion                                                          */
+/* ---------------------------------------------------------------------- */
+.ig-faq-toggle {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+.ig-faq-item[data-open="true"] .ig-faq-toggle {
+  transform: rotate(45deg);
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Floating dock (mockup screen switcher)                                 */
+/* ---------------------------------------------------------------------- */
+.ig-dock {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 10px 12px;
+  background: var(--bone);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px -28px var(--shadow-color);
+  overflow-x: auto;
+}
+.ig-dock-item {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink-mute);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+}
+@media (min-width: 640px) {
+  .ig-dock-item {
+    width: 48px;
+    height: 48px;
+  }
+}
+.ig-dock-item:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.ig-dock-item.is-active {
+  transform: translateY(-12px);
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  box-shadow: 0 14px 26px -14px rgba(237, 21, 21, 0.65);
+}
+.ig-dock-label {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 11px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.ig-dock-item:hover .ig-dock-label,
+.ig-dock-item.is-active .ig-dock-label {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Misc                                                                   */
+/* ---------------------------------------------------------------------- */
+.ig-noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: radial-gradient(circle at 14% 20%, rgba(237, 21, 21, 0.06) 0, transparent 30%),
+    radial-gradient(circle at 86% 76%, rgba(255, 255, 255, 0.05) 0, transparent 34%);
+}
+
+.ig-scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.ig-scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
