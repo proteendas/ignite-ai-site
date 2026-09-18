@@ -4,7 +4,7 @@ export const SITE = {
   tagline: "Spark intelligence from any document.",
   description:
     "IgniteAI Studio is a self-hosted, provider-agnostic AI studio — grounded RAG chat with citations, an approval-gated agent that can act, and a content generator, all running on your own documents and your own infrastructure.",
-  demoUrl: "http://ec2-3-27-197-137.ap-southeast-2.compute.amazonaws.com/",
+  demoUrl: "https://ignite-ai-studio.vercel.app/",
   githubUrl: "https://github.com/proteendas/ignite-ai-studio",
   contactEmail: "prot.das15@gmail.com",
   creator: {
