@@ -7,6 +7,7 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
     title: "Product",
     links: [
       { label: "Features", href: "/features" },
+      { label: "IgniteAI Browser", href: "/browser" },
       { label: "How to Use", href: "/how-to-use" },
       { label: "Docs & Setup", href: "/docs" },
       { label: "Pricing", href: "/pricing" },

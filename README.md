@@ -5,7 +5,7 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38BDF8?logo=tailwindcss&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
 
-The public marketing site for **[IgniteAI Studio](https://github.com/proteendas/ignite-ai-studio)** — a self-hosted, provider-agnostic RAG and agent platform. This repo is the *front door*: 8 statically-generated pages (home, features, product usage guides, setup docs, changelog, roadmap, pricing, contact) built from scratch on Next.js, TypeScript, and Tailwind, with no UI kit underneath.
+The public marketing site for **[IgniteAI Studio](https://github.com/proteendas/ignite-ai-studio)** — a self-hosted, provider-agnostic RAG and agent platform. This repo is the *front door*: 9 statically-generated pages (home, features, IgniteAI Browser, product usage guides, setup docs, changelog, roadmap, pricing, contact) built from scratch on Next.js, TypeScript, and Tailwind, with no UI kit underneath.
 
 **[Try the live product demo →](http://ec2-3-27-197-137.ap-southeast-2.compute.amazonaws.com/)** · **[Product source →](https://github.com/proteendas/ignite-ai-studio)**
 
@@ -129,7 +129,7 @@ npm run dev      # http://localhost:3000
 npm run build    # production build (static export of all 8 routes)
 ```
 
-No environment variables are required — this is a static marketing site with a single lightweight API route for the contact form.
+The only environment variables are the **IgniteAI Browser download links** used by `/browser`. Copy `.env.example` to `.env.local` and paste a Google Drive share link per platform (`NEXT_PUBLIC_BROWSER_DOWNLOAD_MAC`, `…_WIN`, `…_LINUX`, or one `NEXT_PUBLIC_BROWSER_DOWNLOAD_URL` for all). Drive share links are converted to direct-download links at build time ([`lib/downloads.ts`](lib/downloads.ts)), and platforms without a link show "Coming soon". Because they are `NEXT_PUBLIC_*` values, rebuild after changing them.
 
 ## Verification
 
