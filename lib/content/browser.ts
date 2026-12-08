@@ -12,19 +12,19 @@ export const BROWSER_FEATURES: BrowserFeature[] = [
     icon: "bi-chat-square-text",
     title: "Every new tab is a chat",
     body: "Open a tab and ask. Answers stream in with live web sources and inline citations, and your past chats sit in the sidebar.",
-    points: ["Web results with numbered citations", "Follow-ups keep the thread's context", "Type “ai” + Space in the address bar to ask from anywhere"],
+    points: ["Live web results with numbered citations", "Follow-ups keep the thread's context", "Type “ai” + Space in the address bar to ask from anywhere"],
   },
   {
     icon: "bi-person-check",
     title: "Your IgniteAI account, everywhere",
     body: "Sign in with your IgniteAI Studio account and your setup follows you: chats, AI preferences, keys and approvals.",
-    points: ["Chats show up in Studio's own Chat page", "Google and GitHub sign-in supported", "Point it at your self-hosted Studio"],
+    points: ["API keys saved in your account work in the browser instantly", "Your account picture on the toolbar's profile button", "Chats show up in Studio's own Chat page"],
   },
   {
     icon: "bi-cpu",
     title: "Any AI — cloud or local",
     body: "Use your Studio account, bring a key for any of Studio's 12 providers, or run fully offline with Ollama, LM Studio or any OpenAI-compatible server.",
-    points: ["Models discovered from your key", "Auto failover between providers", "Cloud, Local or Auto, same as Studio"],
+    points: ["Models discovered from your key — newest first", "Switches model automatically when one is busy or retired", "Cloud, Local or Auto, same as Studio"],
   },
   {
     icon: "bi-magic",
@@ -39,10 +39,10 @@ export const BROWSER_FEATURES: BrowserFeature[] = [
     points: ["Right-click: “Ask IgniteAI about…”", "Summarize a page in one click", "Optional web search alongside"],
   },
   {
-    icon: "bi-droplet-half",
-    title: "Liquid Glass, red and black",
-    body: "Translucent, layered glass in IgniteAI's dark-first red-and-black look, including the native Liquid Glass window frame on macOS 26.",
-    points: ["Light, dark or system theme", "Three glass intensities", "Same design tokens as IgniteAI Studio"],
+    icon: "bi-fire",
+    title: "IgniteAI Studio, all the way down",
+    body: "Not just a red theme. The browser itself is built in Studio's design: tabs, address bar, menus and icons, as well as every IgniteAI page.",
+    points: ["Active tab is a red Studio pill; crisp Studio corners", "Studio's icon set across the toolbar, menus and address bar", "Plus Jakarta Sans, dark-first, with light and system themes"],
   },
 ];
 

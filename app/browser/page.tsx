@@ -7,7 +7,7 @@ import FaqAccordion from "@/components/ui/FaqAccordion";
 import Marquee from "@/components/ui/Marquee";
 import BrowserShowcase from "@/components/sections/BrowserShowcase";
 import { AGENT_STEPS, BROWSER_FAQ, BROWSER_FEATURES, BROWSER_PROVIDERS, SYNC_ITEMS } from "@/lib/content/browser";
-import { BROWSER_DOWNLOADS, BROWSER_VERSION } from "@/lib/downloads";
+import { BROWSER_DOWNLOADS, CHROMIUM_VERSION, RELEASES_URL } from "@/lib/downloads";
 import { SITE } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -28,7 +28,7 @@ export default function BrowserPage() {
             <span className="ig-label justify-center">IgniteAI Browser · New</span>
           </Reveal>
           <Reveal delay={60}>
-            <img src="/browser/logo.svg" alt="" width={72} height={72} className="mx-auto mt-7 h-[72px] w-[72px] drop-shadow-[0_18px_30px_rgba(237,21,21,0.35)]" />
+            <img src="/browser/logo.svg" alt="" width={72} height={72} className="mx-auto mt-7 h-[72px] w-[72px]" />
           </Reveal>
           <Reveal delay={100}>
             <h1 className="ig-display mt-6 text-[clamp(36px,6.4vw,66px)]">
@@ -49,7 +49,7 @@ export default function BrowserPage() {
           </Reveal>
           <Reveal delay={260}>
             <p className="ig-meta mt-6">
-              Free · macOS · Windows · Linux · v{BROWSER_VERSION} · Chromium 159
+              Free · Windows now, macOS and Linux soon · Built on Chromium {CHROMIUM_VERSION}
             </p>
           </Reveal>
         </div>
@@ -125,16 +125,12 @@ export default function BrowserPage() {
           </div>
           <Reveal direction="right">
             <div className="relative isolate">
-              <div className="ig-ember-field" aria-hidden="true">
-                <span className="ig-ember ig-ember-a" />
-                <span className="ig-ember ig-ember-b" />
-              </div>
               <div className="ig-glass ig-glass-deep rounded-[24px] p-2">
                 <img
                   src="/browser/02-newtab-thread-dark.jpg"
                   alt="An answer in IgniteAI Browser with a table, bullet points and inline citations"
                   width={1600}
-                  height={1011}
+                  height={1000}
                   loading="lazy"
                   className="block w-full rounded-[18px]"
                 />
@@ -151,7 +147,7 @@ export default function BrowserPage() {
             <div className="ig-glass rounded-[26px] p-6 sm:p-8">
               <div className="flex items-center gap-4">
                 <img src="/browser/logo.svg" alt="" width={48} height={48} className="h-12 w-12" />
-                <div className="h-px flex-1 bg-gradient-to-r from-brand via-brand/40 to-transparent" aria-hidden="true" />
+                <div className="h-px flex-1 bg-line" aria-hidden="true" />
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-[14px] bg-black text-white">
                   <i className="bi bi-hdd-network text-lg" aria-hidden="true" />
                 </span>
@@ -209,9 +205,6 @@ export default function BrowserPage() {
         <div className="ig-container">
           <Reveal direction="scale">
             <div className="ig-deep-panel relative isolate overflow-hidden p-6 sm:p-12">
-              <div className="ig-ember-field" aria-hidden="true">
-                <span className="ig-ember ig-ember-b" />
-              </div>
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
                 <div>
                   <span className="ig-label">Agent</span>
@@ -241,7 +234,7 @@ export default function BrowserPage() {
                   <div className="ig-glass ig-glass-deep rounded-[26px] p-1.5">
                     <img
                       src="/browser/08-panel-agent-approval.jpg"
-                      alt="The agent asks for approval before typing into a page"
+                      alt="The agent asks for approval before it clicks on a page"
                       width={781}
                       height={1600}
                       loading="lazy"
@@ -283,7 +276,12 @@ export default function BrowserPage() {
               <h2 className="ig-display mt-5 text-[clamp(28px,4.6vw,46px)]">Get IgniteAI Browser</h2>
             </Reveal>
             <Reveal delay={140}>
-              <p className="ig-lead mx-auto mt-4">Free. Version {BROWSER_VERSION}, built on Chromium 159.</p>
+              <p className="ig-lead mx-auto mt-4">
+                Free. Built on Chromium {CHROMIUM_VERSION}.{" "}
+                <a href={RELEASES_URL} rel="noopener" className="underline decoration-line underline-offset-4 hover:text-brand">
+                  All releases
+                </a>
+              </p>
             </Reveal>
           </div>
           <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-4 md:grid-cols-3">
@@ -295,10 +293,18 @@ export default function BrowserPage() {
                   <p className="text-sm text-ink-mute">{d.detail}</p>
                   <p className="mt-4 flex-1 text-[13px] leading-relaxed text-ink-mute">{d.requirements}</p>
                   {d.url ? (
-                    <a href={d.url} rel="noopener" className="btn btn-primary mt-6 justify-center">
-                      <i className="bi bi-download" aria-hidden="true" />
-                      <span>Download for {d.label}</span>
-                    </a>
+                    <>
+                      <a href={d.url} rel="noopener" className="btn btn-primary mt-6 justify-center">
+                        <i className="bi bi-download" aria-hidden="true" />
+                        <span>Download for {d.label}</span>
+                      </a>
+                      {d.alternate && (
+                        <a href={d.alternate.url} rel="noopener" className="btn btn-ghost mt-2 justify-center">
+                          <i className="bi bi-file-earmark-zip" aria-hidden="true" />
+                          <span>{d.alternate.label}</span>
+                        </a>
+                      )}
+                    </>
                   ) : (
                     <span className="btn btn-ghost mt-6 cursor-default justify-center opacity-60" aria-disabled="true">
                       <i className="bi bi-hourglass-split" aria-hidden="true" />
@@ -312,9 +318,10 @@ export default function BrowserPage() {
           {anyDownload && (
             <Reveal delay={120}>
               <p className="mx-auto mt-8 max-w-2xl text-center text-[13px] leading-relaxed text-ink-mute">
-                Downloads are hosted on Google Drive. Large files show a “can’t scan for viruses” notice — choose{" "}
-                <strong className="text-ink-soft">Download anyway</strong>. On macOS, if the app is blocked on first
-                launch, right-click it and choose <strong className="text-ink-soft">Open</strong>.
+                Downloads come from IgniteAI Browser&apos;s GitHub releases. The build isn&apos;t code-signed yet, so
+                Windows SmartScreen may say it &ldquo;protected your PC&rdquo; — choose{" "}
+                <strong className="text-ink-soft">More info</strong>, then{" "}
+                <strong className="text-ink-soft">Run anyway</strong>.
               </p>
             </Reveal>
           )}
@@ -342,10 +349,6 @@ export default function BrowserPage() {
       <section className="ig-container pb-24 sm:pb-32">
         <Reveal direction="scale">
           <div className="ig-deep-panel relative isolate flex flex-col items-center gap-6 overflow-hidden p-8 text-center sm:p-14">
-            <div className="ig-ember-field" aria-hidden="true">
-              <span className="ig-ember ig-ember-a" />
-              <span className="ig-ember ig-ember-b" />
-            </div>
             <img src="/browser/logo.svg" alt="" width={56} height={56} className="h-14 w-14" />
             <h2 className="max-w-xl text-[clamp(26px,4.5vw,42px)] font-extrabold leading-tight text-white">
               Bring IgniteAI to every tab
